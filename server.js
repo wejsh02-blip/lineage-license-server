@@ -5,8 +5,8 @@ const app     = express();
 
 app.use(express.json());
 
-// ── DB 초기화 ─────────────────────────────────────────────
-const db = new sqlite3.Database('license.db');
+const dbPath = process.env.DB_PATH || 'license.db';
+const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
     // 라이선스 코드 테이블
